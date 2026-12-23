@@ -46,6 +46,9 @@
     <title>{{ $title }}</title>
     <link rel="canonical" href="{{ $url }}">
     <meta name="description" content="{{ $description }}">
+    {{- if .IsHome }}
+    <meta name="msvalidate.01" content="F48C391BBFF33D9359EBED9DA0AD4C04">
+    {{- end }}
 
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:url" content="{{ $url }}">
