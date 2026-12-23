@@ -1,33 +1,39 @@
-<nav class="navbar navbar-expand my-3">
+<nav class="navbar lg:navbar-expand my-3">
   <div class="container">
     <a class="navbar-brand" href="{{ .Site.BaseURL }}">
       <img class="me-3 align-middle" src="{{ .Site.BaseURL }}logo.svg" alt="Sourcemeta logo" height="35" width="35">
       <span class="align-middle fw-light">Sourcemeta</span>
     </a>
 
-    <ul class="navbar-nav ms-auto align-items-center">
-      <li class="nav-item me-12">
-        <a class="text-decoration-none fw-light d-none lg:d-block" href="{{ .Site.BaseURL }}#pricing">Pricing</a>
-      </li>
+    <button class="btn-icon navbar-toggler border" type="button" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-      <li class="nav-item me-12">
-        <a class="text-decoration-none fw-light d-none lg:d-block" href="https://one.sourcemeta.com">Documentation</a>
-      </li>
+    <div class="navbar-menu collapse w-100" id="main-navbar">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="d-block text-decoration-none fw-light" href="{{ .Site.BaseURL }}#pricing">Pricing</a>
+        </li>
 
-      <li class="nav-item me-12">
-        <a class="text-decoration-none fw-light d-none lg:d-block" href="{{ ref . "/courses/jsonschema-for-openapi" }}">Training</a>
-      </li>
+        <li class="nav-item">
+          <a class="d-block text-decoration-none fw-light" href="https://one.sourcemeta.com">Documentation</a>
+        </li>
 
-      <li class="nav-item me-12">
-        <a class="text-decoration-none fw-light d-none lg:d-block" href="{{ .Site.BaseURL }}blog/">Blog</a>
-      </li>
+        <li class="nav-item">
+          <a class="d-block text-decoration-none fw-light" href="{{ ref . "/courses/jsonschema-for-openapi" }}">Training</a>
+        </li>
 
-      <li class="nav-item">
-        <a class="btn-solid theme-secondary border d-flex align-items-center" href="{{ .Site.Params.calendarURL }}" aria-label="Schedule Consultation">
-          <i class="bi bi-arrow-right-short me-1"></i>
-          <small class="">Schedule Consultation</small>
-        </a>
-      </li>
-    </ul>
+        <li class="nav-item">
+          <a class="d-block text-decoration-none fw-light" href="{{ .Site.BaseURL }}blog/">Blog</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn-solid theme-secondary border d-inline-flex align-items-center" href="{{ .Site.Params.calendarURL }}" aria-label="Schedule Consultation">
+            <i class="bi bi-arrow-right-short me-1"></i>
+            <small>Schedule Consultation</small>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 </nav>
