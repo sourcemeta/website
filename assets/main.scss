@@ -1,273 +1,196 @@
-// Base
-@import "../vendor/bootstrap/scss/functions";
-
-$blockquote-font-size: 16px;
-$border-radius: 0;
-$primary: #000;
-$warning: rgba(189, 142, 0, 1);
-
 // Configuration
-@import "../vendor/bootstrap/scss/variables";
-@import "../vendor/bootstrap/scss/variables-dark";
-@import "../vendor/bootstrap/scss/maps";
-@import "../vendor/bootstrap/scss/mixins";
-@import "../vendor/bootstrap/scss/utilities";
+@use "../vendor/bootstrap/scss/config" with (
+  $radius: 0,
+  $radii: (
+    9: 1rem
+  )
+);
 
-// Layout & components
-@import "../vendor/bootstrap/scss/root";
-@import "../vendor/bootstrap/scss/reboot";
-@import "../vendor/bootstrap/scss/type";
-@import "../vendor/bootstrap/scss/images";
-@import "../vendor/bootstrap/scss/containers";
-@import "../vendor/bootstrap/scss/grid";
-@import "../vendor/bootstrap/scss/tables";
-// @import "../vendor/bootstrap/scss/forms";
-@import "../vendor/bootstrap/scss/buttons";
-@import "../vendor/bootstrap/scss/transitions";
-// @import "../vendor/bootstrap/scss/dropdown";
-// @import "../vendor/bootstrap/scss/button-group";
-@import "../vendor/bootstrap/scss/nav";
-@import "../vendor/bootstrap/scss/navbar";
-@import "../vendor/bootstrap/scss/card";
-@import "../vendor/bootstrap/scss/accordion";
-// @import "../vendor/bootstrap/scss/breadcrumb";
-// @import "../vendor/bootstrap/scss/pagination";
-@import "../vendor/bootstrap/scss/badge";
-@import "../vendor/bootstrap/scss/alert";
-// @import "../vendor/bootstrap/scss/progress";
-// @import "../vendor/bootstrap/scss/list-group";
-// @import "../vendor/bootstrap/scss/close";
-// @import "../vendor/bootstrap/scss/toasts";
-// @import "../vendor/bootstrap/scss/modal";
-@import "../vendor/bootstrap/scss/tooltip";
-// @import "../vendor/bootstrap/scss/popover";
-// @import "../vendor/bootstrap/scss/carousel";
-// @import "../vendor/bootstrap/scss/spinners";
-// @import "../vendor/bootstrap/scss/offcanvas";
-// @import "../vendor/bootstrap/scss/placeholders";
+@use "../vendor/bootstrap/scss/theme" with (
+  $theme-colors: (
+    "primary": (
+      "base": var(--black),
+      "fg": light-dark(var(--black), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--black), var(--white)),
+      "bg": light-dark(var(--black), var(--gray-025)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-900)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-300)),
+      "border": light-dark(var(--black), var(--gray-100)),
+      "focus-ring": color-mix(in oklch, light-dark(var(--black), var(--gray-100)) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--black))
+    )
+  )
+);
+
+// Base
+@use "../vendor/bootstrap/scss/root";
+
+@use "../vendor/bootstrap/scss/content/blockquote" with (
+  $blockquote-tokens: (
+    --blockquote-border-color: var(--primary-border)
+  )
+);
+
+@use "../vendor/bootstrap/scss/content/prose" with (
+  $prose-tokens: (
+    --content-font-size: 1.05rem,
+    --content-line-height: 1.75
+  )
+);
+
+@use "../vendor/bootstrap/scss/content";
+@use "../vendor/bootstrap/scss/layout";
+@use "../vendor/bootstrap/scss/buttons";
+
+// Components
+@use "../vendor/bootstrap/scss/accordion";
+@use "../vendor/bootstrap/scss/badge";
+@use "../vendor/bootstrap/scss/card";
+@use "../vendor/bootstrap/scss/nav";
+@use "../vendor/bootstrap/scss/navbar";
+@use "../vendor/bootstrap/scss/tooltip";
+@use "../vendor/bootstrap/scss/transitions";
 
 // Helpers
-@import "../vendor/bootstrap/scss/helpers";
+@use "../vendor/bootstrap/scss/helpers";
 
 // Utilities
-@import "../vendor/bootstrap/scss/utilities/api";
+@use "../vendor/bootstrap/scss/utilities/api";
 
 // Icons
-$bootstrap-icons-font: bootstrap-icons;
-$bootstrap-icons-font-dir: "./";
-@import "../vendor/bootstrap-icons/font/bootstrap-icons.scss";
+@use "../vendor/bootstrap-icons/font/bootstrap-icons.scss" with (
+  $bootstrap-icons-font: bootstrap-icons,
+  $bootstrap-icons-font-dir: "./"
+);
 
-.text-gradient-metal {
-  background: -webkit-linear-gradient(236deg, #b1b1b1, #333);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.border-bottom-bg-light {
-  border-bottom-color: $light !important;
-}
-
-// TODO: $btn-border-radius doesn't seem to help
-.btn {
-  @extend .rounded-0;
-}
-
-@include media-breakpoint-up(lg) {
-  .w-lg-75 {
-    max-width: 75%;
-  }
-}
-
-.hover-lift {
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
-  }
-}
-
-.enterprise-checklist {
-  position: relative;
-  padding-left: 80px;
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 27px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, transparent, $success 5%, $success 95%, transparent);
+@layer custom {
+  .text-gradient-metal {
+    background: linear-gradient(214deg, #b1b1b1, #333);
+    background-clip: text;
+    color: transparent;
   }
 
-  .checklist-item {
+  .enterprise-checklist {
     position: relative;
-    padding: 1.0rem 0;
-
-    .checklist-icon {
-      position: absolute;
-      left: -80px;
-      top: 1.5rem;
-      width: 56px;
-      height: 56px;
-      background: $light;
-      border: 2px solid $success;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1;
-    }
+    padding-left: 80px;
 
     &::before {
       content: "";
       position: absolute;
-      left: -52px;
-      top: calc(1.5rem + 27px);
-      width: 24px;
-      height: 2px;
-      background: $success;
+      left: 27px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--success-base) 5%, var(--success-base) 95%, transparent);
     }
-  }
-}
 
-.support-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba($warning, 0.1);
-  border: 2px solid $warning;
-  color: $warning;
-}
+    .checklist-item {
+      position: relative;
+      padding: 1.0rem 0;
 
-.highlight pre {
-  background: transparent !important;
-  @extend .mb-0;
-  @extend .p-4;
-}
+      .checklist-icon {
+        position: absolute;
+        left: -80px;
+        top: 1.5rem;
+        width: 56px;
+        height: 56px;
+        background: var(--bg-1);
+        border: 2px solid var(--success-base);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
 
-.post {
-  max-width: 75ch;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.post-body {
-  font-size: 1.05rem;
-  line-height: 1.75;
-
-  p, li {
-    font-weight: 300;
-    color: $gray-800;
-  }
-
-  strong, b {
-    font-weight: 500;
-  }
-
-  h2 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    letter-spacing: -0.01em;
-  }
-
-  h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-top: 2.25rem;
-    margin-bottom: 0.75rem;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-    transition: border-bottom-color 0.15s ease;
-
-    &:hover {
-      border-bottom-color: $body-color;
+      &::before {
+        content: "";
+        position: absolute;
+        left: -52px;
+        top: calc(1.5rem + 27px);
+        width: 24px;
+        height: 2px;
+        background: var(--success-base);
+      }
     }
   }
 
-  code {
-    background: $gray-100;
-    padding: 0.15rem 0.4rem;
-    border-radius: 3px;
-    font-size: 0.875em;
-    color: $gray-900;
+  .support-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--warning-bg-subtle);
+    border: 2px solid var(--warning-fg);
+    color: var(--warning-fg);
   }
 
-  pre code {
-    background: none;
-    padding: 0;
-    font-size: 0.875rem;
-    color: inherit;
+  .highlight pre {
+    background: transparent !important;
+    margin-bottom: 0;
+    padding: var(--spacer-7);
   }
 
-  blockquote {
-    border-left: 3px solid $gray-300;
-    padding: 0.25rem 1.25rem;
-    margin: 1.75rem 0;
-    color: $gray-700;
-    font-style: italic;
+  .post {
+    max-width: 75ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    p:last-child {
-      margin-bottom: 0;
+  .prose {
+    p, li {
+      font-weight: var(--font-weight-light);
+      color: var(--fg-1);
     }
-  }
 
-  ul, ol {
-    margin-bottom: 1.5rem;
-
-    li {
-      margin-bottom: 0.5rem;
+    strong, b {
+      font-weight: var(--font-weight-medium);
     }
-  }
 
-  img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 1.75rem auto;
-    border: 1px solid $border-color;
-  }
+    code {
+      background: var(--bg-1);
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.875em;
+      color: var(--fg-body);
+    }
 
-  figure {
-    margin: 1.75rem 0;
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.875rem;
+      color: inherit;
+    }
 
     img {
-      margin: 0 auto 0.75rem;
+      border: var(--border-width) solid var(--border-color);
     }
 
-    figcaption {
-      font-size: 0.875rem;
-      font-style: italic;
-      line-height: 1.5;
-      color: $gray-600;
+    figure {
+      margin: 0;
+
+      img {
+        margin: 0 auto 0.75rem;
+      }
+
+      figcaption {
+        font-size: 0.875rem;
+        font-style: italic;
+        line-height: 1.5;
+        color: var(--fg-3);
+      }
+    }
+
+    .highlight {
+      border: var(--border-width) solid var(--border-color);
+      background: var(--bg-1);
+
+      pre, pre *, code, code * {
+        background: transparent !important;
+        color: var(--fg-body) !important;
+      }
     }
   }
-
-  table {
-    @extend .table;
-    @extend .table-striped;
-    @extend .table-bordered;
-  }
 }
-
-.post-body .highlight {
-  margin: 1.75rem 0;
-  border: 1px solid $border-color;
-  background: $gray-100;
-
-  pre, pre *, code, code * {
-    background: transparent !important;
-    color: $gray-900 !important;
-  }
-}
-

@@ -1,27 +1,27 @@
 {{ define "main" }}
 <main class="border-top">
-  <div class="container mt-5 mb-5">
+  <div class="container mt-12 mb-12">
     <div class="post">
-      <h1 class="fw-bold display-5 mb-4">{{ .Title }}</h1>
-      <p class="mb-4">
+      <h1 class="fw-bold fs-4xl mb-7">{{ .Title }}</h1>
+      <p class="mb-7">
         {{ with .OutputFormats.Get "rss" }}
         <a href="{{ .Permalink }}" class="text-decoration-none fw-light"><i class="bi bi-rss me-1"></i> Subscribe to the feed</a>
-        <span class="mx-3">&middot;</span>
+        <span class="mx-5">&middot;</span>
         {{ end }}
         <a href="{{ .Site.Params.newsletterURL }}" class="text-decoration-none fw-light"><i class="bi bi-newspaper me-1"></i> Subscribe to the newsletter</a>
       </p>
       {{ range .RegularPages }}
-      <article class="border-top py-4">
-        <h2 class="fw-bold h3 mb-3"><a href="{{ .Permalink }}" class="text-decoration-none text-body">{{ .Title }}</a></h2>
-        <p class="fw-light text-muted">{{ trim (.Summary | plainify | htmlUnescape) " \n" | truncate 300 }}</p>
-        <div class="d-flex justify-content-between align-items-center gap-3">
-          {{ with index .Site.Data.authors (.Params.author | default "") }}
-          <div class="d-flex align-items-center gap-2">
+      <article class="border-top py-7">
+        <h2 class="fw-bold h3 mb-5"><a href="{{ .Permalink }}" class="text-decoration-none fg-body">{{ .Title }}</a></h2>
+        <p class="fw-light fg-secondary">{{ trim (.Summary | plainify | htmlUnescape) " \n" | truncate 300 }}</p>
+        <div class="d-flex justify-content-between align-items-center gap-5">
+          {{ with index hugo.Data.authors (.Params.author | default "") }}
+          <div class="d-flex align-items-center gap-3">
             <img src="{{ .image }}" alt="{{ .name }}" width="32" height="32" class="rounded-circle flex-shrink-0">
             <div class="small fw-semibold">{{ .name }}</div>
           </div>
           {{ end }}
-          <div class="text-muted small text-end flex-shrink-0">
+          <div class="fg-secondary small text-end flex-shrink-0">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
             &middot; {{ .ReadingTime }} min read
           </div>

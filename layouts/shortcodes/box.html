@@ -1,36 +1,36 @@
 {{- $icon := .Get "icon" -}}
 
 {{ if (eq (.Get "header") "Coming Soon") }}
-  <div class="card border bg-white text-secondary h-100 p-4">
+  <div class="card border bg-white fg-secondary h-100 p-7">
 {{ else }}
-  <div class="card border border-dark bg-white h-100 p-4 shadow-sm hover-lift">
+  <div class="card border border-black bg-white h-100 p-7 shadow-sm hover-lift">
 {{ end }}
 
-  <div class="card-body p-4">
+  <div class="card-body p-7">
     {{ if $icon }}
-      <div class="d-flex align-items-start mb-4">
-        <div class="bg-dark text-white p-3 me-3" style="border-radius: 12px;">
-          <i class="bi {{ $icon }} fs-2"></i>
+      <div class="d-flex align-items-start mb-7">
+        <div class="bg-inverse fg-white p-5 me-5" style="border-radius: 12px;">
+          <i class="bi {{ $icon }} fs-2xl"></i>
         </div>
         <div class="flex-grow-1">
-          <small class="text-muted">{{ .Get "header" }}</small>
-          <h4 class="fw-bold mb-1">{{ .Get "title" }}</h4>
+          <small class="fg-secondary">{{ .Get "header" }}</small>
+          <h4 class="fs-xl fw-bold mb-1">{{ .Get "title" }}</h4>
         </div>
       </div>
     {{ else }}
-      <small class="d-block mb-1 text-secondary">{{ .Get "header" }}</small>
-      <div class="h4 fw-bold mb-4">{{ .Get "title" }}</div>
+      <small class="d-block mb-1 fg-secondary">{{ .Get "header" }}</small>
+      <div class="h4 fw-bold mb-7">{{ .Get "title" }}</div>
     {{ end }}
 
     {{ if (.Get "button") }}
-      <p class="fw-light text-muted">{{ .Inner }}</p>
-      <a class="btn btn-outline-dark" href="{{ .Get "link" }}" role="button">{{ .Get "button" }}</a>
+      <p class="fw-light fg-secondary">{{ .Inner }}</p>
+      <a class="btn-outline theme-inverse" href="{{ .Get "link" }}" role="button">{{ .Get "button" }}</a>
     {{ else }}
-      <p class="mb-0 fw-light text-muted">{{ .Inner }}</p>
+      <p class="mb-0 fw-light fg-secondary">{{ .Inner }}</p>
     {{ end }}
 
     {{ if (.Get "image") }}
-      <img class="w-100 mt-4 border shadow rounded-4" src="{{ .Get "image" }}" alt="{{ .Get "title" }}">
+      <img class="w-100 mt-7 border shadow rounded-9" src="{{ .Get "image" }}" alt="{{ .Get "title" }}">
     {{ end }}
   </div>
 </div>

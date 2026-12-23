@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ .Site.Language.Locale }}" data-bs-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="referrer" content="no-referrer">
@@ -40,7 +40,7 @@
     {{- $ogType := cond $isBlogPost "article" "website" -}}
     {{- $author := "" -}}
     {{- if $isBlogPost -}}
-      {{- $author = index .Site.Data.authors (.Params.author | default "") -}}
+      {{- $author = index hugo.Data.authors (.Params.author | default "") -}}
     {{- end -}}
 
     <title>{{ $title }}</title>
@@ -73,7 +73,7 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $image }}">
 
-    {{ $style := resources.Get "main.scss" | toCSS (dict "outputStyle" "compressed") }}
+    {{ $style := resources.Get "main.scss" | toCSS (dict "transpiler" "dartsass" "outputStyle" "compressed") }}
 		<link rel="stylesheet" href="{{ $style.Permalink }}">
 
     <link rel="icon" href="{{ .Site.BaseURL }}favicon.ico" sizes="any">

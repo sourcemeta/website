@@ -14,7 +14,7 @@
     <title>{{ .Title }}</title>
     <link>{{ $link }}</link>
     <description>{{ .Site.Params.description }}</description>
-    <language>{{ .Site.LanguageCode }}</language>
+    <language>{{ .Site.Language.Locale }}</language>
     <copyright>{{ .Site.Copyright }}</copyright>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>Hugo</generator>
@@ -36,7 +36,7 @@
       <link>{{ .Permalink }}</link>
       <guid isPermaLink="true">{{ .Permalink }}</guid>
       <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
-      {{- with index .Site.Data.authors (.Params.author | default "") }}
+      {{- with index hugo.Data.authors (.Params.author | default "") }}
       <dc:creator>{{ .name }}</dc:creator>
       {{- end }}
       {{- with .Resources.GetMatch "*.webp" }}
