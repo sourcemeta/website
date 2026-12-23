@@ -1,12 +1,12 @@
 {{ define "main" }}
 <main class="border-top">
-  <div class="container mt-5 mb-5">
-    <article class="post mb-5">
-      <header class="post-header mb-4">
-        <h1 class="fw-bold display-5 mb-3">{{ .Title }}</h1>
-        <div class="d-flex justify-content-between align-items-center gap-3">
-          {{ with index .Site.Data.authors (.Params.author | default "") }}
-          <div class="d-flex align-items-center gap-3">
+  <div class="container mt-12 mb-12">
+    <article class="post mb-12">
+      <header class="post-header mb-7">
+        <h1 class="fw-bold fs-4xl mb-5">{{ .Title }}</h1>
+        <div class="d-flex justify-content-between align-items-center gap-5">
+          {{ with index hugo.Data.authors (.Params.author | default "") }}
+          <div class="d-flex align-items-center gap-5">
             {{ if .url }}
             <a href="{{ .url }}" class="d-block flex-shrink-0">
               <img src="{{ .image }}" alt="{{ .name }}" width="48" height="48" class="rounded-circle">
@@ -17,35 +17,35 @@
             <div>
               <div class="fw-semibold">
                 {{ if .url }}
-                <a href="{{ .url }}" class="text-decoration-none text-body">{{ .name }}</a>
+                <a href="{{ .url }}" class="text-decoration-none fg-body">{{ .name }}</a>
                 {{ else }}
                 {{ .name }}
                 {{ end }}
               </div>
               {{ with .description }}
-              <div class="text-muted small">{{ . }}</div>
+              <div class="fg-secondary small">{{ . }}</div>
               {{ end }}
             </div>
           </div>
           {{ end }}
-          <div class="text-muted small text-end flex-shrink-0">
+          <div class="fg-secondary small text-end flex-shrink-0">
             <div><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></div>
             <div>{{ .ReadingTime }} min read</div>
           </div>
         </div>
       </header>
-      <div class="post-body">
+      <div class="prose">
         {{ .Content }}
       </div>
     </article>
-    <aside class="post bg-light border p-4 p-md-5">
-      <h3 class="fw-bold mb-3">Ready to make sense of your schema layer?</h3>
-      <p class="fw-light text-muted">We distilled our schema governance guide from working with enterprise teams and public institutions. It pairs with <a href="/">Sourcemeta One</a>, our schema registry, free to deploy.</p>
-      <div class="d-grid gap-3 d-md-flex mt-4">
-        <a href="https://one.sourcemeta.com/guide/" class="btn btn-outline-dark"><i class="bi bi-book me-1"></i> Read the governance guide</a>
-        <a href="{{ .Site.Params.calendarURL }}" class="btn btn-dark"><i class="bi bi-calendar-event me-1"></i> Schedule a Free Consultation</a>
+    <aside class="post bg-1 border p-7 md:p-12">
+      <h3 class="fw-bold mb-5">Ready to make sense of your schema layer?</h3>
+      <p class="fw-light fg-secondary">We distilled our schema governance guide from working with enterprise teams and public institutions. It pairs with <a href="/">Sourcemeta One</a>, our schema registry, free to deploy.</p>
+      <div class="d-grid gap-5 md:d-flex mt-7">
+        <a href="https://one.sourcemeta.com/guide/" class="btn-outline theme-inverse"><i class="bi bi-book me-1"></i> Read the governance guide</a>
+        <a href="{{ .Site.Params.calendarURL }}" class="btn-solid theme-inverse"><i class="bi bi-calendar-event me-1"></i> Schedule a Free Consultation</a>
       </div>
-      <p class="fw-light text-muted small mt-4 mb-0"><i class="bi bi-shield-check me-1"></i> Designed by a member of the JSON Schema Technical Steering Committee</p>
+      <p class="fw-light fg-secondary small mt-7 mb-0"><i class="bi bi-shield-check me-1"></i> Designed by a member of the JSON Schema Technical Steering Committee</p>
     </aside>
   </div>
 </main>

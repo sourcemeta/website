@@ -2,18 +2,20 @@
 {{- $extraClasses := .Get "class" | default "" -}}
 
 {{- $bgClass := "" -}}
+{{- $colorMode := "light" -}}
 {{- $blueprintColor := "0, 0, 0" -}}
 {{- $blueprintTheme := "light" -}}
 
 {{- if eq $color "gray" -}}
-  {{- $bgClass = "bg-light" -}}
+  {{- $bgClass = "bg-1" -}}
 {{- else if eq $color "dark" -}}
-  {{- $bgClass = "bg-dark text-white" -}}
+  {{- $bgClass = "bg-body fg-body" -}}
+  {{- $colorMode = "dark" -}}
   {{- $blueprintColor = "255, 255, 255" -}}
   {{- $blueprintTheme = "dark" -}}
 {{- end -}}
 
-<div class="{{ $bgClass }} position-relative overflow-hidden {{ $extraClasses }}">
+<div class="{{ $bgClass }} position-relative overflow-hidden {{ $extraClasses }}" data-bs-theme="{{ $colorMode }}">
   <!-- Blueprint background -->
   {{- if eq $blueprintTheme "dark" -}}
   {{- $gridOpacity := "0.03" -}}

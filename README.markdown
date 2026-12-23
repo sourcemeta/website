@@ -6,7 +6,8 @@ This is the website deployed at www.sourcemeta.com.
 Building Locally
 ----------------
 
-Make sure you have [Hugo](https://gohugo.io) installed and run:
+Make sure you have [Hugo](https://gohugo.io) and [Dart
+Sass](https://sass-lang.com/dart-sass/) installed and run:
 
 ```sh
 make
