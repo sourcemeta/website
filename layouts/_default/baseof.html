@@ -73,8 +73,8 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $image }}">
 
-    {{ $style := resources.Get "main.scss" | toCSS (dict "transpiler" "dartsass" "outputStyle" "compressed") }}
-		<link rel="stylesheet" href="{{ $style.Permalink }}">
+    {{ $style := resources.Get "main.scss" | toCSS (dict "transpiler" "dartsass" "outputStyle" "compressed") | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ $style.Permalink }}" integrity="{{ $style.Data.Integrity }}">
 
     <link rel="icon" href="{{ .Site.BaseURL }}favicon.ico" sizes="any">
     <link rel="icon" href="{{ .Site.BaseURL }}logo.svg" type="image/svg+xml">
@@ -125,7 +125,7 @@
     {{ end }}
 
     {{ partial "footer.html" . }}
-    {{ $js := resources.Get "bootstrap.js" | js.Build (dict "minify" true) }}
-    <script src="{{ $js.Permalink }}"></script>
+    {{ $js := resources.Get "bootstrap.js" | js.Build (dict "minify" true) | resources.Fingerprint }}
+    <script src="{{ $js.Permalink }}" integrity="{{ $js.Data.Integrity }}"></script>
   </body>
 </html>

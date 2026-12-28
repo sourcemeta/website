@@ -194,3 +194,54 @@
     }
   }
 }
+
+.navbar-menu {
+  flex-basis: 100%;
+  flex-grow: 1;
+
+  .navbar-nav {
+    padding-top: var(--spacer-5);
+  }
+
+  .nav-item:not(:last-child) > a {
+    padding-block: var(--spacer-3);
+  }
+
+  .nav-item:last-child {
+    margin-top: var(--spacer-4);
+  }
+
+  @container (width >= 1024px) {
+    display: flex;
+    flex-basis: auto;
+    width: auto;
+    align-items: center;
+    block-size: auto;
+    overflow: visible;
+    transition: none;
+
+    &.collapse:not(.show) {
+      display: flex;
+      block-size: auto;
+      overflow: visible;
+    }
+
+    .navbar-nav {
+      margin-inline-start: auto;
+      align-items: center;
+      padding-top: 0;
+    }
+
+    .nav-item:not(:last-child) {
+      margin-inline-end: var(--spacer-12);
+
+      > a {
+        padding-block: 0;
+      }
+    }
+
+    .nav-item:last-child {
+      margin-top: 0;
+    }
+  }
+}
