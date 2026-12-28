@@ -4,45 +4,12 @@
     <div class="container py-7">
       <div class="d-inline-block border border-primary fg-body fs-md fw-bold lh-sm mb-7 p-3">Error 404</div>
 
-      <h1 class="fs-5xl fw-bold mb-5">Page <span class="text-gradient-metal">Not Found</span></h1>
+      <h1 class="fs-5xl fw-bold mb-5">Page Not Found</h1>
 
       <p class="fs-lg fw-light fg-secondary mb-7" style="max-width: 42rem">The page you're looking for doesn't exist or may have moved.</p>
 
-      <div class="d-flex flex-wrap gap-5">
-        <a class="btn-lg btn-solid theme-primary" href="{{ .Site.BaseURL }}">
-          <i class="bi bi-house me-1" aria-hidden="true"></i> Back to Home</a>
-        <a class="btn-lg btn-solid theme-secondary border" href="https://one.sourcemeta.com">
-          <i class="bi bi-book me-1" aria-hidden="true"></i> Read the Docs</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-top bg-1 py-12">
-    <div class="container">
-      <h2 class="fs-xl fw-bold mb-7">Looking for one of these?</h2>
-
-      <div class="row row-cols-1 md:row-cols-3 g-7">
-        <div class="col">
-          <a href="{{ .Site.BaseURL }}blog/" class="card h-100 border bg-white hover-lift p-7 text-decoration-none fg-body">
-            <h3 class="fs-lg fw-bold mb-3"><i class="bi bi-journal-text me-2" aria-hidden="true"></i>Blog</h3>
-            <p class="fw-light fg-secondary small mb-0">Articles and research on JSON Schema, OpenAPI, and schema governance.</p>
-          </a>
-        </div>
-
-        <div class="col">
-          <a href="{{ ref . "/courses/jsonschema-for-openapi" }}" class="card h-100 border bg-white hover-lift p-7 text-decoration-none fg-body">
-            <h3 class="fs-lg fw-bold mb-3"><i class="bi bi-mortarboard me-2" aria-hidden="true"></i>Training</h3>
-            <p class="fw-light fg-secondary small mb-0">Master JSON Schema for OpenAPI with 14 in-depth modules.</p>
-          </a>
-        </div>
-
-        <div class="col">
-          <a href="https://schemas.sourcemeta.com" class="card h-100 border bg-white hover-lift p-7 text-decoration-none fg-body">
-            <h3 class="fs-lg fw-bold mb-3"><i class="bi bi-diagram-3 me-2" aria-hidden="true"></i>Live Registry</h3>
-            <p class="fw-light fg-secondary small mb-0">Explore a public instance of Sourcemeta One and browse real schemas.</p>
-          </a>
-        </div>
-      </div>
+      <a class="btn-lg btn-solid theme-primary" href="{{ .Site.BaseURL }}">
+        <i class="bi bi-house me-1" aria-hidden="true"></i> Back to Home</a>
     </div>
   </section>
 </main>
