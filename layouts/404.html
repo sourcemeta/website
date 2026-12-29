@@ -1,0 +1,16 @@
+{{ define "main" }}
+<main class="border-top">
+  <section class="py-12">
+    <div class="container py-7">
+      <div class="d-inline-block border border-primary fg-body fs-md fw-bold lh-sm mb-7 p-3">Error 404</div>
+
+      <h1 class="fs-5xl fw-bold mb-5">Page Not Found</h1>
+
+      <p class="fs-lg fw-light fg-secondary mb-7" style="max-width: 42rem">The page you're looking for doesn't exist or may have moved.</p>
+
+      <a class="btn-lg btn-solid theme-primary" href="{{ .Site.BaseURL }}">
+        <i class="bi bi-house me-1" aria-hidden="true"></i> Back to Home</a>
+    </div>
+  </section>
+</main>
+{{ end }}

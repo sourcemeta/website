@@ -44,7 +44,11 @@
     {{- end -}}
 
     <title>{{ $title }}</title>
+    {{- if eq .Kind "404" }}
+    <meta name="robots" content="noindex">
+    {{- else }}
     <link rel="canonical" href="{{ $url }}">
+    {{- end }}
     <meta name="description" content="{{ $description }}">
     {{- if .IsHome }}
     <meta name="msvalidate.01" content="F48C391BBFF33D9359EBED9DA0AD4C04">
