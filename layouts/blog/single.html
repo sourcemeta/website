@@ -34,6 +34,21 @@
           </div>
         </div>
       </header>
+      {{- if and .TableOfContents (strings.Contains .TableOfContents "<li>") }}
+      <div class="post-toc mb-7">
+        <div class="accordion">
+          <details class="accordion-item">
+            <summary class="accordion-header fw-semibold">
+              <span><i class="bi bi-list-ul me-2" aria-hidden="true"></i>Table of contents</span>
+              <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+            </summary>
+            <div class="accordion-body">
+              {{ .TableOfContents }}
+            </div>
+          </details>
+        </div>
+      </div>
+      {{- end }}
       <div class="prose">
         {{ .Content }}
       </div>

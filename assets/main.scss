@@ -192,6 +192,57 @@
         color: var(--fg-body) !important;
       }
     }
+
+    h2, h3, h4 {
+      scroll-margin-top: 1.5rem;
+    }
+  }
+
+  .post-toc {
+    .accordion-header {
+      justify-content: space-between;
+      background-color: var(--bg-1);
+    }
+
+    .accordion-icon {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .accordion-body {
+      background-color: var(--bg-body);
+    }
+
+    #TableOfContents {
+      ul {
+        list-style: none;
+        padding-inline-start: 0;
+        margin-bottom: 0;
+
+        ul {
+          padding-inline-start: 1.25rem;
+          margin-top: 0.25rem;
+        }
+      }
+
+      li {
+        margin-block: 0.35rem;
+      }
+
+      a {
+        color: var(--fg-1);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: var(--font-weight-light);
+
+        &:hover,
+        &:focus-visible {
+          color: var(--fg-body);
+          text-decoration: underline;
+        }
+      }
+    }
   }
 }
 
