@@ -195,6 +195,33 @@
 
     h2, h3, h4 {
       scroll-margin-top: 1.5rem;
+
+      .heading-anchor {
+        display: inline-flex;
+        align-items: center;
+        margin-inline-start: 0.35rem;
+        color: var(--fg-3);
+        text-decoration: none;
+        vertical-align: middle;
+        opacity: 0;
+        transition: opacity 0.15s ease, color 0.15s ease;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--fg-body);
+          opacity: 1;
+        }
+      }
+
+      &:hover .heading-anchor {
+        opacity: 0.7;
+      }
+
+      @media (hover: none) {
+        .heading-anchor {
+          opacity: 0.5;
+        }
+      }
     }
   }
 

@@ -1,0 +1,8 @@
+<h{{ .Level }} id="{{ .Anchor | safeURL }}">
+  {{- .Text | safeHTML -}}
+  {{- if and (ge .Level 2) (le .Level 4) }}
+  <a class="heading-anchor" href="#{{ .Anchor | safeURL }}" aria-label="Link to {{ .PlainText }}">
+    <i class="bi bi-link-45deg" aria-hidden="true"></i>
+  </a>
+  {{- end }}
+</h{{ .Level }}>
