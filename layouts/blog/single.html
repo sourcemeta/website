@@ -38,6 +38,31 @@
         {{ .Content }}
       </div>
     </article>
+    <nav class="post border-top pt-7 mb-12" aria-label="Blog navigation">
+      <div class="mb-5">
+        <a href="{{ .Site.BaseURL }}blog/" class="text-decoration-none fw-light"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Back to all posts</a>
+      </div>
+      {{- if or .PrevInSection .NextInSection }}
+      <div class="row row-cols-1 md:row-cols-2 g-5">
+        {{- with .NextInSection }}
+        <div class="col">
+          <a href="{{ .Permalink }}" class="d-block border p-5 h-100 text-decoration-none fg-body hover-lift">
+            <div class="small fg-secondary mb-1"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Newer post</div>
+            <div class="fw-semibold">{{ .Title }}</div>
+          </a>
+        </div>
+        {{- end }}
+        {{- with .PrevInSection }}
+        <div class="col{{ if not $.NextInSection }} md:offset-6{{ end }}">
+          <a href="{{ .Permalink }}" class="d-block border p-5 h-100 text-decoration-none fg-body hover-lift md:text-end">
+            <div class="small fg-secondary mb-1">Older post <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></div>
+            <div class="fw-semibold">{{ .Title }}</div>
+          </a>
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+    </nav>
     <aside class="post bg-1 border p-7 md:p-12">
       <h3 class="fw-bold mb-5">Ready to make sense of your schema layer?</h3>
       <p class="fw-light fg-secondary">We distilled our schema governance guide from working with enterprise teams and public institutions. It pairs with <a href="/">Sourcemeta One</a>, our schema registry, free to deploy.</p>
