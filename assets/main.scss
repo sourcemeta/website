@@ -184,12 +184,44 @@
     }
 
     .highlight {
+      position: relative;
       border: var(--border-width) solid var(--border-color);
       background: var(--bg-1);
+
+      &.has-copy-btn pre {
+        padding-top: 2.75rem;
+      }
 
       pre, pre *, code, code * {
         background: transparent !important;
         color: var(--fg-body) !important;
+      }
+
+      .copy-code-btn {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.2rem 0.55rem;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        color: var(--fg-1);
+        background: var(--bg-body);
+        border: var(--border-width) solid var(--border-color);
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--fg-body);
+          border-color: var(--fg-body);
+        }
+
+        &.is-copied {
+          color: var(--success-fg);
+          border-color: var(--success-base);
+        }
       }
     }
 
